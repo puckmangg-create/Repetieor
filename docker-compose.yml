@@ -1,0 +1,36 @@
+version: "3.9"
+
+services:
+  bot:
+    build: .
+    container_name: tutor_bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data        # SQLite база данных
+      - ./logs:/app/logs        # Логи
+    # Для PostgreSQL раскомментируйте depends_on и db ниже
+    # depends_on:
+    #   db:
+    #     condition: service_healthy
+
+  # Раскомментируйте для подключения PostgreSQL:
+  # db:
+  #   image: postgres:16-alpine
+  #   container_name: tutor_db
+  #   restart: unless-stopped
+  #   environment:
+  #     POSTGRES_USER: botuser
+  #     POSTGRES_PASSWORD: botpassword
+  #     POSTGRES_DB: tutorbot
+  #   volumes:
+  #     - pg_data:/var/lib/postgresql/data
+  #   healthcheck:
+  #     test: ["CMD-SHELL", "pg_isready -U botuser -d tutorbot"]
+  #     interval: 5s
+  #     timeout: 5s
+  #     retries: 5
+
+# volumes:
+#   pg_data:
